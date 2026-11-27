@@ -1,7 +1,7 @@
 # Cutefish Framework
 
 Shared system APIs for Cutefish components and applications, on the
-[cutefish-toolkit](https://github.com/cutefishos/cutefish-toolkit) base
+[cutefish-toolkit](https://github.com/someone-idont-know/cutefish-toolkit.git) base
 library:
 
 - `clients/`: clients of system services (accounts, appearance, audio,
@@ -33,7 +33,7 @@ sudo pacman -S --needed base-devel cmake pkgconf git curl \
     freetype2 harfbuzz lcms2 openjpeg2 libjpeg-turbo zlib highway abseil-cpp
 ```
 
-and [cutefish-toolkit](https://github.com/cutefishos/cutefish-toolkit).
+and [cutefish-toolkit](https://github.com/someone-idont-know/cutefish-toolkit.git).
 
 ## Build and Install
 
