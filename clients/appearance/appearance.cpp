@@ -26,7 +26,7 @@ Appearance::Appearance()
     }
     for (const char* member : {"darkModeChanged", "darkModeScheduleChanged", "wallpaperChanged",
                                "userWallpapersChanged", "wallpaperFoldersChanged", "continuousCornersChanged",
-                               "reduceTransparencyChanged", "coloredWindowControlsChanged", "accentColorChanged", "backgroundTypeChanged",
+                               "reduceTransparencyChanged", "coloredWindowControlsChanged", "accentColorChanged", "customAccentColorChanged", "autoAccentFromWallpaperChanged", "tintedIconsChanged", "backgroundTypeChanged",
                                "backgroundColorChanged", "cursorThemeChanged", "cursorSizeChanged",
                                "iconThemeChanged", "systemFontPointSizeChanged", "systemFontChanged"}) {
         m_matches.push_back(m_service.onSignal(member, [this](const dbus::Message&) { reload(); }));
@@ -131,6 +131,36 @@ int Appearance::accentColor() const
 void Appearance::setAccentColor(int index)
 {
     m_service.send("setAccentColor", int32_t(index));
+}
+
+std::string Appearance::customAccentColor() const
+{
+    return value<std::string>("customAccentColor", {});
+}
+
+void Appearance::setCustomAccentColor(const std::string& color)
+{
+    m_service.send("setCustomAccentColor", color);
+}
+
+bool Appearance::autoAccentFromWallpaper() const
+{
+    return value<bool>("autoAccentFromWallpaper", false);
+}
+
+void Appearance::setAutoAccentFromWallpaper(bool enabled)
+{
+    m_service.send("setAutoAccentFromWallpaper", enabled);
+}
+
+bool Appearance::tintedIcons() const
+{
+    return value<bool>("tintedIcons", false);
+}
+
+void Appearance::setTintedIcons(bool enabled)
+{
+    m_service.send("setTintedIcons", enabled);
 }
 
 double Appearance::fontPointSize() const

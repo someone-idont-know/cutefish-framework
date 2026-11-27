@@ -51,6 +51,12 @@ public:
     // orange, grey.
     int accentColor() const;
     void setAccentColor(int index);
+    std::string customAccentColor() const;
+    void setCustomAccentColor(const std::string& color);
+    bool autoAccentFromWallpaper() const;
+    void setAutoAccentFromWallpaper(bool enabled);
+    bool tintedIcons() const;
+    void setTintedIcons(bool enabled);
 
     double fontPointSize() const;
     void setFontPointSize(double size);
